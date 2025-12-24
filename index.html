@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои лабораторные работы - Bootstrap</title>
+    <!-- Подключение Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Иконки Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #858796;
+            --success-color: #1cc88a;
+            --warning-color: #f6c23e;
+            --danger-color: #e74a3b;
+            --light-color: #f8f9fc;
+            --dark-color: #5a5c69;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fc;
+            color: #5a5c69;
+            padding-top: 76px; /* Для фиксированного навбара */
+        }
+        
+        /* Навигационное меню */
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+        
+        .dropdown-item:active {
+            background-color: var(--primary-color);
+        }
+        
+        /* Карусель */
+        .carousel-item {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .carousel-caption {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 25px;
+            border-radius: 10px;
+            bottom: 50px;
+            left: 10%;
+            right: 10%;
+        }
+        
+        .carousel-indicators button {
+            width: 12px !important;
+            height: 12px !important;
+            border-radius: 50%;
+            margin: 0 8px !important;
+        }
+        
+        /* Карточки работ */
+        .work-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .work-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .work-card .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .work-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+        }
+        
+        /* Элементы управления */
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #3a56c4;
+            border-color: #3a56c4;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        /* Секции */
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .section-title.text-center:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #3a3b45;
+            color: white;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 400px;
+            }
+            
+            .carousel-caption {
+                bottom: 20px;
+                left: 5%;
+                right: 5%;
+                padding: 15px;
+            }
+            
+            .carousel-caption h3 {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .carousel-item {
+                height: 350px;
+            }
+            
+            .carousel-caption h3 {
+                font-size: 1rem;
+            }
+            
+            .carousel-caption p {
+                font-size: 0.9rem;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+        }
+        
+        /* Дополнительные стили */
+        .progress {
+            height: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1055;
+        }
+        
+        .tooltip-inner {
+            background-color: var(--primary-color);
+        }
+        
+        .tooltip-arrow::before {
+            border-top-color: var(--primary-color) !important;
+        }
+        
+        /* Стили для демонстрации работ */
+        .lab-1-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .lab-2-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .lab-3-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .lab-4-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .lab-5-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+        }
+    </style>
+</head>
+<body>
+    <!-- Адаптивное навигационное меню -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-code-slash me-2"></i>Лабораторные работы
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Переключить навигацию">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="bi bi-house-door me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#works"><i class="bi bi-journal-code me-1"></i>Работы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#controls"><i class="bi bi-toggles me-1"></i>Элементы управления</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-folder me-1"></i>Категории
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-bootstrap me-2"></i>Bootstrap</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-layout-wtf me-2"></i>Адаптивный дизайн</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-menu-button me-2"></i>Компоненты</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-arrow-right-circle me-2"></i>Все работы</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about"><i class="bi bi-person-circle me-1"></i>Обо мне</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Поиск работ..." aria-label="Поиск">
+                        <button class="btn btn-outline-primary" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Карусель с выполненными работами -->
+    <section id="carousel-section" class="mb-5">
+        <div class="container">
+            <h2 class="section-title text-center">Мои лабораторные работы</h2>
+                   
+            <div id="worksCarousel" class="carousel slide" data-bs-ride="carousel">
+                <!-- Индикаторы -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Слайд 1"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="1" aria-label="Слайд 2"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="2" aria-label="Слайд 3"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="3" aria-label="Слайд 4"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="4" aria-label="Слайд 5"></button>
+                </div>
+                
+                <!-- Слайды -->
+                <div class="carousel-inner rounded-3 overflow-hidden">
+                    <!-- Слайд 1 -->
+                    <div class="carousel-item lab-1-bg active">
+                        <div class="carousel-caption">
+                            <h3>Лабораторная работа 2-3: Верстка таблицами</h3>
+                            <p>Сравнение автомобилей с использованием HTML</p>
+                            <p><i class="bi bi-calendar me-1"></i>Выполнено: 15.10.2025</p>
+                            <a href="https://threes3xs3x.github.io/ffs/" class="btn btn-primary mt-2" target="_blank">Посмотреть работу</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Слайд 2 -->
+                    <div class="carousel-item lab-2-bg">
+                        <div class="carousel-caption">
+                            <h3>Лабораторная работа 5: Позиционирование. Верстка при помощи Flexbox</h3>
+                            <p>Блочная модель состоит из: content, padding, border, margin</p>
+                            <p><i class="bi bi-calendar me-1"></i>Выполнено: 22.10.2025</p>
+                            <a href="https://threes3xs3x.github.io/5laba1/" class="btn btn-primary mt-2" target="_blank">Посмотреть работу</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Слайд 3 -->
+                    <div class="carousel-item lab-3-bg">
+                        <div class="carousel-caption">
+                            <h3>Лабораторная работа 6: Верстка при помощи Grid</h3>
+                            <p>grid-template-columns - определяет количество и размеры колонок. grid-template-rows - определяет количество и размеры строк</p>
+                            <p><i class="bi bi-calendar me-1"></i>Выполнено: 29.10.2025</p>
+                            <a href="https://threes3xs3x.github.io/6laba/" class="btn btn-primary mt-2" target="_blank">Посмотреть работу</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Слайд 4 -->
+                    <div class="carousel-item lab-4-bg">
+                        <div class="carousel-caption">
+                            <h3>Лабораторная работа 8: DOM</h3>
+                            <p>Создание простого списка задач (To-Do List). </p>
+                            <p><i class="bi bi-calendar me-1"></i>Выполнено: 06.11.2025</p>
+                            <a href="https://threes3xs3x.github.io/8laba/" class="btn btn-primary mt-2" target="_blank">Посмотреть работу</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Слайд 5 -->
+                    <div class="carousel-item lab-5-bg">
+                        <div class="carousel-caption">
+                            <h3>Лабораторная работа 10: Работа с jQuery </h3>
+                            <p>Основы селекторов и манипуляций .</p>
+                            <p><i class="bi bi-calendar me-1"></i>Выполнено: 13.12.2025</p>
+                            <a href="https://threes3xs3x.github.io/hahaha/" class="btn btn-primary mt-2" target="_blank">Посмотреть работу</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Кнопки навигации -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#worksCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Предыдущий</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#worksCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Следующий</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Элементы управления Bootstrap -->
+    <section id="controls" class="mb-5 py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Элементы управления Bootstrap</h2>
+            <p class="text-center mb-5">Демонстрация различных компонентов и элементов управления Bootstrap</p>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-ui-checks me-2"></i>Формы и элементы ввода</h5>
+                        </div>
+                        <div class="card-body">
+                            <form>
+                                <div class="mb-3">
+                                    <label for="inputName" class="form-label">Имя</label>
+                                    <input type="text" class="form-control" id="inputName" placeholder="Введите ваше имя">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="inputEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="inputEmail" placeholder="name@example.com">
+                                    <div class="form-text">Мы никогда не передадим вашу электронную почту кому-либо еще.</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="selectLab" class="form-label">Выберите лабораторную работу</label>
+                                    <select class="form-select" id="selectLab">
+                                        <option selected>Откройте список</option>
+                                        <option value="1">Лабораторная работа 2-3</option>
+                                        <option value="2">Лабораторная работа 5</option>
+                                        <option value="3">Лабораторная работа 6</option>
+                                        <option value="4">Лабораторная работа 8</option>
+                                        <option value="5">Лабораторная работа 10</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Статус выполнения</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="status" id="status1" checked>
+                                        <label class="form-check-label" for="status1">
+                                            Выполнено
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="status" id="status2">
+                                        <label class="form-check-label" for="status2">
+                                            В процессе
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="status" id="status3">
+                                        <label class="form-check-label" for="status3">
+                                            Не выполнено
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Оценка работы</label>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">95%</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="agreeTerms">
+                                    <label class="form-check-label" for="agreeTerms">Согласен с условиями</label>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between">
+                                    <button type="submit" class="btn btn-primary">Отправить</button>
+                                    <button type="reset" class="btn btn-outline-secondary">Сбросить</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="bi bi-tools me-2"></i>Другие компоненты</h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- Кнопки -->
+                            <div class="mb-4">
+                                <h6>Кнопки разных стилей</h6>
+                                <button type="button" class="btn btn-primary me-2">Primary</button>
+                                <button type="button" class="btn btn-secondary me-2">Secondary</button>
+                                <button type="button" class="btn btn-success me-2">Success</button>
+                                <button type="button" class="btn btn-danger me-2">Danger</button>
+                                <button type="button" class="btn btn-warning me-2">Warning</button>
+                                <button type="button" class="btn btn-info">Info</button>
+                            </div>
+                            
+                            <!-- Алерты -->
+                            <div class="mb-4">
+                                <h6>Уведомления (алерты)</h6>
+                                <div class="alert alert-primary" role="alert">
+                                    Простое primary уведомление!
+                                </div>
+                                <div class="alert alert-success" role="alert">
+                                    <i class="bi bi-check-circle me-2"></i>Лабораторная работа успешно выполнена!
+                                </div>
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>Внимание!</strong> Срок сдачи работы истекает через 3 дня.
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+                                </div>
+                            </div>
+                            
+                            <!-- Табы -->
+                            <div class="mb-4">
+                                <h6>Навигационные табы</h6>
+                                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">Готово</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false">В работе</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab" aria-controls="contact" aria-selected="false">Планы</button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content p-3 border border-top-0 rounded-bottom" id="myTabContent">
+                                    <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                                        <p>5 лабораторных работ уже выполнено и проверено.</p>
+                                        <ul>
+                                            <li>Основы Bootstrap</li>
+                                            <li>Адаптивная сетка</li>
+                                            <li>Компоненты навигации</li>
+                                        </ul>
+                                    </div>
+                                    <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                                        <p>В настоящее время выполняется работа над проектом "Адаптивный интерфейс" с использованием Bootstrap компонентов.</p>
+                                    </div>
+                                    <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+                                        <p>Планируется изучение расширенных возможностей Bootstrap: кастомные стили, JavaScript плагины, интеграция с другими библиотеками.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Всплывающая подсказка и тост -->
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn btn-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Нажмите, чтобы увидеть уведомление" id="liveToastBtn">
+                                    Показать уведомление
+                                </button>
+                                
+                                <div class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                    <div class="d-flex">
+                                        <div class="toast-body">
+                                            <i class="bi bi-check-circle me-2"></i>Форма успешно отправлена!
+                                        </div>
+                                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+                                    </div>
+                                </div>
+                                
+                                <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                    Открыть модальное окно
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Информация о лабораторных работах</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Эта страница демонстрирует использование компонентов Bootstrap 5 для создания портфолио лабораторных работ.</p>
+                    <p>На странице представлены:</p>
+                    <ul>
+                        <li>Адаптивное навигационное меню</li>
+                        <li>Карусель с выполненными работами</li>
+                        <li>Карточки лабораторных работ</li>
+                        <li>Различные элементы управления Bootstrap</li>
+                    </ul>
+                    <p>Все компоненты полностью адаптивны и корректно отображаются на разных устройствах.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button type="button" class="btn btn-primary">Понятно</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h5><i class="bi bi-code-slash me-2"></i>Лабораторные работы </h5>
+                    <p class="mb-0">Студент: Судинко Полина Андреевна</p>
+                    <p class="mb-0">Группа: УИР-2</p>
+                    <p class="mb-0">Предмет: Веб-дизайн</p>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <h5>Навигация</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Главная</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Работы</a></li>
+                        <li><a href="#controls" class="text-light text-decoration-none">Элементы управления</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Контакты</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-envelope me-2"></i>polinasudinko@mail.ru</li>
+                        <li><i class="bi bi-telephone me-2"></i>+375 29 848 44 35</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="background-color: rgba(255,255,255,0.1);">
+            <div class="text-center">
+                <p class="mb-0">© 2025 Лабораторные работы. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключение Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Инициализация всплывающих подсказок
+        document.addEventListener('DOMContentLoaded', function() {
+            // Всплывающие подсказки
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+            
+            // Инициализация тоста
+            var toastEl = document.getElementById('liveToast');
+            var toastBtn = document.getElementById('liveToastBtn');
+            
+            if (toastEl && toastBtn) {
+                var toast = new bootstrap.Toast(toastEl);
+                
+                toastBtn.addEventListener('click', function () {
+                    toast.show();
+                });
+            }
+            
+            // Автоматическое переключение карусели каждые 5 секунд
+            var myCarousel = document.getElementById('worksCarousel');
+            if (myCarousel) {
+                var carousel = new bootstrap.Carousel(myCarousel, {
+                    interval: 5000,
+                    wrap: true
+                });
+            }
+        });
+    </script>
+</body>
+</html>
